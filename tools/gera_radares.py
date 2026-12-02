@@ -407,6 +407,62 @@ def pardal():
     return out
 
 
+DERSP_URL = 'https://dersp.der.sp.gov.br/WebSite/Arquivos/DadosAbertos/AtivosRodoviarios/Radar/radares.xlsx'
+DERSP_COPIA = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'radares', 'dersp_radares.xlsx')
+RUMO_FAIXA = {'N': 0, 'L': 90, 'S': 180, 'O': 270}
+
+
+def dersp():
+    """Radares das rodovias estaduais de SP, direto do DER-SP (Dados Abertos SP, CC-BY 4.0): CEV/CEC (radar fixo) e
+    REV/REC (lombada eletrônica). Planilha xlsx lida sem bibliotecas; o sentido sai das faixas (N/S/L/O): todas no
+    mesmo sentido = esse rumo, senão os dois sentidos (-1). Sem limite na planilha (0). Sem rede: a cópia guardada."""
+    import zipfile, io, re
+    b = None
+    try:
+        req = urllib.request.Request(DERSP_URL, headers={'User-Agent': 'htg-radares/1.0'})
+        with urllib.request.urlopen(req, timeout=120) as r:
+            b = r.read()
+        os.makedirs(os.path.dirname(DERSP_COPIA), exist_ok=True)
+        open(DERSP_COPIA, 'wb').write(b)
+    except Exception as e:
+        print(f'DER-SP fora do ar ({e}): usando a cópia guardada', flush=True)
+        if os.path.isfile(DERSP_COPIA):
+            b = open(DERSP_COPIA, 'rb').read()
+    if not b:
+        return []
+    try:
+        z = zipfile.ZipFile(io.BytesIO(b))
+        ss = []
+        if 'xl/sharedStrings.xml' in z.namelist():
+            x = z.read('xl/sharedStrings.xml').decode('utf-8')
+            ss = [re.sub('<[^>]+>', '', m) for m in re.findall(r'<si>(.*?)</si>', x, re.S)]
+        sh = z.read('xl/worksheets/sheet1.xml').decode('utf-8')
+    except Exception as e:
+        print(f'DER-SP: planilha ilegível ({e})', flush=True)
+        return []
+    out = []
+    rows = re.findall(r'<row[^>]*>(.*?)</row>', sh, re.S)
+    head = None
+    for r in rows:
+        cells = {}
+        for col, attr, v, t in re.findall(r'<c r="([A-Z]+)\d+"([^>]*)>(?:<v>([^<]*)</v>|<is><t>([^<]*)</t></is>)?', r):
+            cells[col] = ss[int(v)] if ('t="s"' in attr and v) else (v or t)
+        if head is None:
+            head = {v.strip(): k for k, v in cells.items()}
+            continue
+        if cells.get(head.get('Cancelamento', 'K'), '').strip():
+            continue
+        coord = cells.get(head.get('Coordenadas', 'L'), '')
+        try:
+            la, lo = (round(float(x.strip()), 6) for x in coord.split(',')[:2])
+        except ValueError:
+            continue
+        faixas = re.findall(r'([NSLO])-', cells.get(head.get('Faixas', 'F'), ''))
+        d = RUMO_FAIXA[faixas[0]] if faixas and len(set(faixas)) == 1 else -1
+        out.append((la, lo, 0, d, 0, -1))
+    return out
+
+
 def escreve(dest, total, antt_ids):
     """Junta (radar da ANTT que o OpenStreetMap já tem sai; ponto repetido vira uma linha) e grava o .csv.gz."""
     # radar da ANTT que o OpenStreetMap já tem (até 80 m, sentido compatível): fica o do OpenStreetMap
@@ -432,7 +488,12 @@ def escreve(dest, total, antt_ids):
         grade.setdefault((round(x[0], 2), round(x[1], 2)), []).append(x)
     extra = [x for x in pardal() if not ja_tem(x)]
     print(f'Pardal: {len(extra)} radares que a base não tinha', flush=True)
-    total = total + extra
+    for x in extra:
+        grade.setdefault((round(x[0], 2), round(x[1], 2)), []).append(x)
+    # DER-SP oficial (rodovias estaduais de SP): só os que ainda faltam
+    der = [x for x in dersp() if not ja_tem(x)]
+    print(f'DER-SP: {len(der)} radares que a base não tinha', flush=True)
+    total = total + extra + der
     # o mesmo ponto pode vir como radar e como câmera de semáforo: fica uma linha, com o tipo semáforo
     pontos = {}
     for la, lo, lim, d, tipo, eixo in (tuple(x) for x in total):
@@ -444,7 +505,7 @@ def escreve(dest, total, antt_ids):
     total = sorted(pontos.values())
     with gzip.open(dest, 'wt', encoding='ascii') as f:
         f.write('# radares OpenStreetMap (ODbL, (c) colaboradores do OpenStreetMap) ' + time.strftime('%Y-%m-%d')
-                + ' + ANTT dados abertos (CC-BY) + Pardal (ODbL)\n')
+                + ' + ANTT dados abertos (CC-BY) + Pardal (ODbL) + DER-SP (CC-BY 4.0)\n')
         for la, lo, lim, d, tipo, eixo in total:
             f.write(f'{la},{lo},{lim},{d},{tipo},{eixo}\n')
     print(f'total: {len(total)} radares -> {dest}')
