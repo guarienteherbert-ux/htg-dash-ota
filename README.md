@@ -2,21 +2,21 @@
 
 Apps do HTG Dash e ROMs HTG para a central K4811, lidos pelo app **HTG Atualizações** (procura uma vez por semana).
 
-Última publicação: [ota-2026.12.02-0950](https://github.com/guarienteherbert-ux/htg-dash-ota/releases/tag/ota-2026.12.02-0950)
+Última publicação: [ota-2026.12.02-1026](https://github.com/guarienteherbert-ux/htg-dash-ota/releases/tag/ota-2026.12.02-1026)
 
 ## Apps
 
 | App | Versão | Pacote | Baixar |
 |---|---|---|---|
-| Android System WebView | 128.0.6613.88 | `com.android.webview` | [APK](https://github.com/guarienteherbert-ux/htg-dash-ota/releases/download/ota-2026.12.02-0950/com.android.webview-661308801.apk) |
-| HTG Dash | 1.3.43 | `com.htg.dash.nwd.launcher` | [APK](https://github.com/guarienteherbert-ux/htg-dash-ota/releases/download/ota-2026.12.02-0950/com.htg.dash.nwd.launcher-47.apk) |
-| HTG Player | 0.3.2 | `com.htg.dash.nwd.player` | [APK](https://github.com/guarienteherbert-ux/htg-dash-ota/releases/download/ota-2026.12.02-0950/com.htg.dash.nwd.player-5.apk) |
-| HTG Atualizações | 1.4.3 | `com.htg.dash.nwd.updater` | [APK](https://github.com/guarienteherbert-ux/htg-dash-ota/releases/download/ota-2026.12.02-0950/com.htg.dash.nwd.updater-10.apk) |
-| HTG Volante | 1.1 | `com.htg.dash.nwd.volante` | [APK](https://github.com/guarienteherbert-ux/htg-dash-ota/releases/download/ota-2026.12.02-0950/com.htg.dash.nwd.volante-2.apk) |
-| Diagnóstico K4811 | 1.4 | `com.k4811.diag` | [APK](https://github.com/guarienteherbert-ux/htg-dash-ota/releases/download/ota-2026.12.02-0950/com.k4811.diag-5.apk) |
-| Equalizador | 2.0.3 | `com.nwd.audioset` | [APK](https://github.com/guarienteherbert-ux/htg-dash-ota/releases/download/ota-2026.12.02-0950/com.nwd.audioset-20270003.apk) |
-| Rádio | 1.1.0.4-htg1 | `com.nwd.radio` | [APK](https://github.com/guarienteherbert-ux/htg-dash-ota/releases/download/ota-2026.12.02-0950/com.nwd.radio-1110.apk) |
-| ZLINK | 6.2.0-uNFuSeD | `com.zjinnova.zlink` | [APK](https://github.com/guarienteherbert-ux/htg-dash-ota/releases/download/ota-2026.12.02-0950/com.zjinnova.zlink-600200.apk) |
+| Android System WebView | 128.0.6613.88 | `com.android.webview` | [APK](https://github.com/guarienteherbert-ux/htg-dash-ota/releases/download/ota-2026.12.02-1026/com.android.webview-661308801.apk) |
+| HTG Dash | 1.3.43 | `com.htg.dash.nwd.launcher` | [APK](https://github.com/guarienteherbert-ux/htg-dash-ota/releases/download/ota-2026.12.02-1026/com.htg.dash.nwd.launcher-47.apk) |
+| HTG Player | 0.3.3 | `com.htg.dash.nwd.player` | [APK](https://github.com/guarienteherbert-ux/htg-dash-ota/releases/download/ota-2026.12.02-1026/com.htg.dash.nwd.player-6.apk) |
+| HTG Atualizações | 1.4.3 | `com.htg.dash.nwd.updater` | [APK](https://github.com/guarienteherbert-ux/htg-dash-ota/releases/download/ota-2026.12.02-1026/com.htg.dash.nwd.updater-10.apk) |
+| HTG Volante | 1.1 | `com.htg.dash.nwd.volante` | [APK](https://github.com/guarienteherbert-ux/htg-dash-ota/releases/download/ota-2026.12.02-1026/com.htg.dash.nwd.volante-2.apk) |
+| Diagnóstico K4811 | 1.4 | `com.k4811.diag` | [APK](https://github.com/guarienteherbert-ux/htg-dash-ota/releases/download/ota-2026.12.02-1026/com.k4811.diag-5.apk) |
+| Equalizador | 2.0.3 | `com.nwd.audioset` | [APK](https://github.com/guarienteherbert-ux/htg-dash-ota/releases/download/ota-2026.12.02-1026/com.nwd.audioset-20270003.apk) |
+| Rádio | 1.1.0.4-htg1 | `com.nwd.radio` | [APK](https://github.com/guarienteherbert-ux/htg-dash-ota/releases/download/ota-2026.12.02-1026/com.nwd.radio-1110.apk) |
+| ZLINK | 6.2.0-uNFuSeD | `com.zjinnova.zlink` | [APK](https://github.com/guarienteherbert-ux/htg-dash-ota/releases/download/ota-2026.12.02-1026/com.zjinnova.zlink-600200.apk) |
 
 ## ROMs
 
