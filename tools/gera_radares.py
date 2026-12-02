@@ -364,6 +364,49 @@ def main():
     escreve(dest, total, antt_ids)
 
 
+PARDAL_URL = 'https://raw.githubusercontent.com/Murkiriel/pardal/main/brasil/radares.csv'
+PARDAL_COPIA = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'radares', 'pardal_radares.csv')
+
+
+def pardal():
+    """Radares do projeto Pardal (github.com/Murkiriel/pardal, ODbL): junta CET-SP, DER-SP, Inmetro, DNIT, ANTT e o
+    OpenStreetMap; tem bem mais radares nas capitais (São Paulo, ABC) que o OpenStreetMap sozinho. Devolve no formato
+    da base (lat, lon, limite, direção, tipo, eixo=-1). Sem rede: a cópia guardada."""
+    import csv, io
+    txt = None
+    try:
+        req = urllib.request.Request(PARDAL_URL, headers={'User-Agent': 'htg-radares/1.0'})
+        with urllib.request.urlopen(req, timeout=120) as r:
+            txt = r.read().decode('utf-8')
+        os.makedirs(os.path.dirname(PARDAL_COPIA), exist_ok=True)
+        open(PARDAL_COPIA, 'w', encoding='utf-8').write(txt)
+    except Exception as e:
+        print(f'Pardal fora do ar ({e}): usando a cópia guardada', flush=True)
+        if os.path.isfile(PARDAL_COPIA):
+            txt = open(PARDAL_COPIA, encoding='utf-8').read()
+    if not txt:
+        return []
+    out = []
+    for r in csv.DictReader(io.StringIO(txt)):
+        if r.get('active', '1') != '1':
+            continue
+        try:
+            la, lo = round(float(r['lat']), 6), round(float(r['lng']), 6)
+        except (KeyError, ValueError):
+            continue
+        tipo = 1 if r.get('kind') == 'RED_LIGHT' else 0
+        try:
+            lim = int(float(r.get('limit_kmh') or 0))
+        except ValueError:
+            lim = 0
+        try:
+            d = int(round(float(r['direction_deg']))) % 360 if r.get('direction_deg') else -1
+        except ValueError:
+            d = -1
+        out.append((la, lo, lim, d, tipo, -1))
+    return out
+
+
 def escreve(dest, total, antt_ids):
     """Junta (radar da ANTT que o OpenStreetMap já tem sai; ponto repetido vira uma linha) e grava o .csv.gz."""
     # radar da ANTT que o OpenStreetMap já tem (até 80 m, sentido compatível): fica o do OpenStreetMap
@@ -384,6 +427,12 @@ def escreve(dest, total, antt_ids):
     if antt_ids:
         print(f'ANTT: {len(novos)} radares que o OpenStreetMap não tinha', flush=True)
     total = osm + novos
+    # Pardal (CET-SP, Inmetro, DER-SP...): só os que a base ainda não tem (mesma regra de 80 m e sentido)
+    for x in novos:
+        grade.setdefault((round(x[0], 2), round(x[1], 2)), []).append(x)
+    extra = [x for x in pardal() if not ja_tem(x)]
+    print(f'Pardal: {len(extra)} radares que a base não tinha', flush=True)
+    total = total + extra
     # o mesmo ponto pode vir como radar e como câmera de semáforo: fica uma linha, com o tipo semáforo
     pontos = {}
     for la, lo, lim, d, tipo, eixo in (tuple(x) for x in total):
@@ -395,7 +444,7 @@ def escreve(dest, total, antt_ids):
     total = sorted(pontos.values())
     with gzip.open(dest, 'wt', encoding='ascii') as f:
         f.write('# radares OpenStreetMap (ODbL, (c) colaboradores do OpenStreetMap) ' + time.strftime('%Y-%m-%d')
-                + ' + ANTT dados abertos (CC-BY)\n')
+                + ' + ANTT dados abertos (CC-BY) + Pardal (ODbL)\n')
         for la, lo, lim, d, tipo, eixo in total:
             f.write(f'{la},{lo},{lim},{d},{tipo},{eixo}\n')
     print(f'total: {len(total)} radares -> {dest}')
