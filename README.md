@@ -2,22 +2,22 @@
 
 Apps do HTG Dash e ROMs HTG para a central K4811, lidos pelo app **HTG Atualizações** (procura uma vez por semana).
 
-Última publicação: [ota-2026.12.05-2001](https://github.com/guarienteherbert-ux/htg-dash-ota/releases/tag/ota-2026.12.05-2001)
+Última publicação: [ota-2026.12.05-2019](https://github.com/guarienteherbert-ux/htg-dash-ota/releases/tag/ota-2026.12.05-2019)
 
 ## Apps
 
 | App | Versão | Pacote | Baixar |
 |---|---|---|---|
-| Android System WebView | 128.0.6613.88 | `com.android.webview` | [APK](https://github.com/guarienteherbert-ux/htg-dash-ota/releases/download/ota-2026.12.05-2001/com.android.webview-661308801.apk) |
-| HTG Dash | 1.3.64 | `com.htg.dash.nwd.launcher` | [APK](https://github.com/guarienteherbert-ux/htg-dash-ota/releases/download/ota-2026.12.05-2001/com.htg.dash.nwd.launcher-68.apk) |
-| HTG Manutenção | 1.0.2 | `com.htg.dash.nwd.manutencao` | [APK](https://github.com/guarienteherbert-ux/htg-dash-ota/releases/download/ota-2026.12.05-2001/com.htg.dash.nwd.manutencao-3.apk) |
-| HTG Player | 0.3.4 | `com.htg.dash.nwd.player` | [APK](https://github.com/guarienteherbert-ux/htg-dash-ota/releases/download/ota-2026.12.05-2001/com.htg.dash.nwd.player-7.apk) |
-| HTG Atualizações | 1.4.4 | `com.htg.dash.nwd.updater` | [APK](https://github.com/guarienteherbert-ux/htg-dash-ota/releases/download/ota-2026.12.05-2001/com.htg.dash.nwd.updater-11.apk) |
-| HTG Volante | 1.5 | `com.htg.dash.nwd.volante` | [APK](https://github.com/guarienteherbert-ux/htg-dash-ota/releases/download/ota-2026.12.05-2001/com.htg.dash.nwd.volante-7.apk) |
-| Diagnóstico K4811 | 1.5 | `com.k4811.diag` | [APK](https://github.com/guarienteherbert-ux/htg-dash-ota/releases/download/ota-2026.12.05-2001/com.k4811.diag-6.apk) |
-| Equalizador | 2.0.4 | `com.nwd.audioset` | [APK](https://github.com/guarienteherbert-ux/htg-dash-ota/releases/download/ota-2026.12.05-2001/com.nwd.audioset-20280004.apk) |
-| Rádio | 1.1.0.4-htg1 | `com.nwd.radio` | [APK](https://github.com/guarienteherbert-ux/htg-dash-ota/releases/download/ota-2026.12.05-2001/com.nwd.radio-1110.apk) |
-| ZLINK | 6.2.0-uNFuSeD | `com.zjinnova.zlink` | [APK](https://github.com/guarienteherbert-ux/htg-dash-ota/releases/download/ota-2026.12.05-2001/com.zjinnova.zlink-600200.apk) |
+| Android System WebView | 128.0.6613.88 | `com.android.webview` | [APK](https://github.com/guarienteherbert-ux/htg-dash-ota/releases/download/ota-2026.12.05-2019/com.android.webview-661308801.apk) |
+| HTG Dash | 1.3.64 | `com.htg.dash.nwd.launcher` | [APK](https://github.com/guarienteherbert-ux/htg-dash-ota/releases/download/ota-2026.12.05-2019/com.htg.dash.nwd.launcher-68.apk) |
+| HTG Manutenção | 1.0.2 | `com.htg.dash.nwd.manutencao` | [APK](https://github.com/guarienteherbert-ux/htg-dash-ota/releases/download/ota-2026.12.05-2019/com.htg.dash.nwd.manutencao-3.apk) |
+| HTG Player | 0.3.4 | `com.htg.dash.nwd.player` | [APK](https://github.com/guarienteherbert-ux/htg-dash-ota/releases/download/ota-2026.12.05-2019/com.htg.dash.nwd.player-7.apk) |
+| HTG Atualizações | 1.4.4 | `com.htg.dash.nwd.updater` | [APK](https://github.com/guarienteherbert-ux/htg-dash-ota/releases/download/ota-2026.12.05-2019/com.htg.dash.nwd.updater-11.apk) |
+| HTG Volante | 1.5 | `com.htg.dash.nwd.volante` | [APK](https://github.com/guarienteherbert-ux/htg-dash-ota/releases/download/ota-2026.12.05-2019/com.htg.dash.nwd.volante-7.apk) |
+| Diagnóstico K4811 | 1.6 | `com.k4811.diag` | [APK](https://github.com/guarienteherbert-ux/htg-dash-ota/releases/download/ota-2026.12.05-2019/com.k4811.diag-7.apk) |
+| Equalizador | 2.0.4 | `com.nwd.audioset` | [APK](https://github.com/guarienteherbert-ux/htg-dash-ota/releases/download/ota-2026.12.05-2019/com.nwd.audioset-20280004.apk) |
+| Rádio | 1.1.0.4-htg1 | `com.nwd.radio` | [APK](https://github.com/guarienteherbert-ux/htg-dash-ota/releases/download/ota-2026.12.05-2019/com.nwd.radio-1110.apk) |
+| ZLINK | 6.2.0-uNFuSeD | `com.zjinnova.zlink` | [APK](https://github.com/guarienteherbert-ux/htg-dash-ota/releases/download/ota-2026.12.05-2019/com.zjinnova.zlink-600200.apk) |
 
 ## ROMs
 
