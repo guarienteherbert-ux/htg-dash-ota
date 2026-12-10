@@ -365,6 +365,7 @@ def main():
 
 
 PARDAL_URL = 'https://raw.githubusercontent.com/Murkiriel/pardal/main/brasil/radares.csv'
+PARDAL_ZIP = 'https://github.com/Murkiriel/pardal/releases/latest/download/pardal-brasil-radares.zip'
 PARDAL_COPIA = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'radares', 'pardal_radares.csv')
 
 
@@ -373,17 +374,30 @@ def pardal():
     OpenStreetMap; tem bem mais radares nas capitais (São Paulo, ABC) que o OpenStreetMap sozinho. Devolve no formato
     da base (lat, lon, limite, direção, tipo, eixo=-1). Sem rede: a cópia guardada."""
     import csv, io
+    import io, zipfile
     txt = None
-    try:
-        req = urllib.request.Request(PARDAL_URL, headers={'User-Agent': 'htg-radares/1.0'})
-        with urllib.request.urlopen(req, timeout=120) as r:
-            txt = r.read().decode('utf-8')
+    # 1º o pacote do dia (release, gerado todo dia em que algum dado muda); depois a cópia semanal do repositório
+    for url in (PARDAL_ZIP, PARDAL_URL):
+        try:
+            req = urllib.request.Request(url, headers={'User-Agent': 'htg-radares/1.0'})
+            with urllib.request.urlopen(req, timeout=120) as r:
+                b = r.read()
+            if url.endswith('.zip'):
+                b = zipfile.ZipFile(io.BytesIO(b)).read('brasil/radares.csv')
+            t = b.decode('utf-8')
+            if not t.startswith('lat,lng,') or t.count('\n') < 5000:
+                raise ValueError('arquivo inesperado')
+            txt = t
+            print(f'Pardal: {"pacote do dia" if url.endswith(".zip") else "cópia semanal"}', flush=True)
+            break
+        except Exception as e:
+            print(f'Pardal ({url.rsplit("/", 1)[-1]}) indisponível: {e}', flush=True)
+    if txt:
         os.makedirs(os.path.dirname(PARDAL_COPIA), exist_ok=True)
         open(PARDAL_COPIA, 'w', encoding='utf-8').write(txt)
-    except Exception as e:
-        print(f'Pardal fora do ar ({e}): usando a cópia guardada', flush=True)
-        if os.path.isfile(PARDAL_COPIA):
-            txt = open(PARDAL_COPIA, encoding='utf-8').read()
+    elif os.path.isfile(PARDAL_COPIA):
+        print('Pardal fora do ar: usando a cópia guardada', flush=True)
+        txt = open(PARDAL_COPIA, encoding='utf-8').read()
     if not txt:
         return []
     out = []
