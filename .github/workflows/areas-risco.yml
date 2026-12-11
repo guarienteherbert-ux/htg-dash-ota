@@ -1,0 +1,59 @@
+# Base de áreas de risco do HTG Dash (dados abertos da SSP-SP: roubos de veículo e de celular com coordenada),
+# gerada aqui no GitHub uma vez por mês: as centrais baixam releases/download/radares/areas-risco-sp.csv.gz sozinhas.
+name: Base de áreas de risco
+
+on:
+  schedule:
+    - cron: '0 7 5 * *'      # todo dia 5, 07:00 UTC (a SSP publica o mês anterior no começo do mês)
+  workflow_dispatch:          # e quando rodar à mão (aba Actions)
+
+permissions:
+  contents: write             # publicar o arquivo na release "radares"
+
+concurrency:
+  group: areas-risco
+  cancel-in-progress: false
+
+jobs:
+  gerar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      # planilhas da SSP já baixadas (a do ano passado não muda): não baixa de novo
+      - uses: actions/cache/restore@v4
+        with:
+          path: saida/ssp
+          key: ssp-${{ github.run_id }}
+          restore-keys: ssp-
+
+      - name: Gerar a base
+        run: |
+          mkdir -p saida/ssp
+          python3 -I tools/gera_areas_risco.py saida/areas-risco-sp.csv.gz --pasta saida/ssp
+
+      - uses: actions/cache/save@v4
+        if: always()
+        with:
+          path: saida/ssp
+          key: ssp-${{ github.run_id }}
+
+      - name: Conferir
+        run: |
+          n=$(zcat saida/areas-risco-sp.csv.gz | grep -vc '^#')
+          echo "áreas: $n"
+          zcat saida/areas-risco-sp.csv.gz | head -1
+          # base muito pequena = algo deu errado (não publica por cima da boa)
+          test "$n" -gt 150
+
+      - name: Publicar na release "radares"
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release upload radares saida/areas-risco-sp.csv.gz --clobber
+          echo "publicado: $(date -u +%F)"
