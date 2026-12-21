@@ -2,28 +2,28 @@
 
 Apps do HTG Dash e ROMs HTG para a central K4811, lidos pelo app **HTG Atualizações** (procura uma vez por dia).
 
-Última publicação: [ota-2026.12.20-2147](https://github.com/guarienteherbert-ux/htg-dash-ota/releases/tag/ota-2026.12.20-2147)
+Última publicação: [ota-2026.12.20-2205](https://github.com/guarienteherbert-ux/htg-dash-ota/releases/tag/ota-2026.12.20-2205)
 
 ## Apps
 
 | App | Versão | Pacote | Baixar |
 |---|---|---|---|
-| Android System WebView | 128.0.6613.88 | `com.android.webview` | [APK](https://github.com/guarienteherbert-ux/htg-dash-ota/releases/download/ota-2026.12.20-2147/com.android.webview-661308801.apk) |
-| HTG Dash | 1.3.81 | `com.htg.dash.nwd.launcher` | [APK](https://github.com/guarienteherbert-ux/htg-dash-ota/releases/download/ota-2026.12.20-2147/com.htg.dash.nwd.launcher-85.apk) |
-| HTG Manutenção | 1.1.1 | `com.htg.dash.nwd.manutencao` | [APK](https://github.com/guarienteherbert-ux/htg-dash-ota/releases/download/ota-2026.12.20-2147/com.htg.dash.nwd.manutencao-5.apk) |
-| HTG Player | 0.3.4 | `com.htg.dash.nwd.player` | [APK](https://github.com/guarienteherbert-ux/htg-dash-ota/releases/download/ota-2026.12.20-2147/com.htg.dash.nwd.player-7.apk) |
-| HTG Atualizações | 1.5.3 | `com.htg.dash.nwd.updater` | [APK](https://github.com/guarienteherbert-ux/htg-dash-ota/releases/download/ota-2026.12.20-2147/com.htg.dash.nwd.updater-15.apk) |
-| HTG Volante | 1.5 | `com.htg.dash.nwd.volante` | [APK](https://github.com/guarienteherbert-ux/htg-dash-ota/releases/download/ota-2026.12.20-2147/com.htg.dash.nwd.volante-7.apk) |
-| Diagnóstico K4811 | 1.9 | `com.k4811.diag` | [APK](https://github.com/guarienteherbert-ux/htg-dash-ota/releases/download/ota-2026.12.20-2147/com.k4811.diag-10.apk) |
-| Equalizador | 2.0.5 | `com.nwd.audioset` | [APK](https://github.com/guarienteherbert-ux/htg-dash-ota/releases/download/ota-2026.12.20-2147/com.nwd.audioset-20280005.apk) |
-| Rádio | 1.1.0.4-htg1 | `com.nwd.radio` | [APK](https://github.com/guarienteherbert-ux/htg-dash-ota/releases/download/ota-2026.12.20-2147/com.nwd.radio-1110.apk) |
-| ZLINK | 6.2.0-uNFuSeD | `com.zjinnova.zlink` | [APK](https://github.com/guarienteherbert-ux/htg-dash-ota/releases/download/ota-2026.12.20-2147/com.zjinnova.zlink-600200.apk) |
+| Android System WebView | 128.0.6613.88 | `com.android.webview` | [APK](https://github.com/guarienteherbert-ux/htg-dash-ota/releases/download/ota-2026.12.20-2205/com.android.webview-661308801.apk) |
+| HTG Dash | 1.3.81 | `com.htg.dash.nwd.launcher` | [APK](https://github.com/guarienteherbert-ux/htg-dash-ota/releases/download/ota-2026.12.20-2205/com.htg.dash.nwd.launcher-85.apk) |
+| HTG Manutenção | 1.1.1 | `com.htg.dash.nwd.manutencao` | [APK](https://github.com/guarienteherbert-ux/htg-dash-ota/releases/download/ota-2026.12.20-2205/com.htg.dash.nwd.manutencao-5.apk) |
+| HTG Player | 0.3.4 | `com.htg.dash.nwd.player` | [APK](https://github.com/guarienteherbert-ux/htg-dash-ota/releases/download/ota-2026.12.20-2205/com.htg.dash.nwd.player-7.apk) |
+| HTG Atualizações | 1.5.3 | `com.htg.dash.nwd.updater` | [APK](https://github.com/guarienteherbert-ux/htg-dash-ota/releases/download/ota-2026.12.20-2205/com.htg.dash.nwd.updater-15.apk) |
+| HTG Volante | 1.5 | `com.htg.dash.nwd.volante` | [APK](https://github.com/guarienteherbert-ux/htg-dash-ota/releases/download/ota-2026.12.20-2205/com.htg.dash.nwd.volante-7.apk) |
+| Diagnóstico K4811 | 1.9 | `com.k4811.diag` | [APK](https://github.com/guarienteherbert-ux/htg-dash-ota/releases/download/ota-2026.12.20-2205/com.k4811.diag-10.apk) |
+| Equalizador | 2.0.5 | `com.nwd.audioset` | [APK](https://github.com/guarienteherbert-ux/htg-dash-ota/releases/download/ota-2026.12.20-2205/com.nwd.audioset-20280005.apk) |
+| Rádio | 1.1.0.4-htg1 | `com.nwd.radio` | [APK](https://github.com/guarienteherbert-ux/htg-dash-ota/releases/download/ota-2026.12.20-2205/com.nwd.radio-1110.apk) |
+| ZLINK | 6.2.0-uNFuSeD | `com.zjinnova.zlink` | [APK](https://github.com/guarienteherbert-ux/htg-dash-ota/releases/download/ota-2026.12.20-2205/com.zjinnova.zlink-600200.apk) |
 
 ## ROMs
 
 | Canal | Versão | Baixar |
 |---|---|---|
-| htg | 16.9.2 | [ROM](https://github.com/guarienteherbert-ux/htg-dash-ota/releases/download/ota-2026.12.04-0736/rom-htg-16.9.2.zip) |
+| htg | 16.10 | [ROM](https://github.com/guarienteherbert-ux/htg-dash-ota/releases/download/ota-2026.12.20-2205/rom-htg-16.10.zip) |
 | htgcom-4gb | 13 | [ROM](https://github.com/guarienteherbert-ux/htg-dash-ota/releases/download/ota-2026.12.05-1807/rom-htgcom-4gb-13.zip) |
 | htgcom-6gb | 14 | [ROM](https://github.com/guarienteherbert-ux/htg-dash-ota/releases/download/ota-2026.12.05-1805/rom-htgcom-6gb-14.zip) |
 | htgcom-s217852 | 4 | [ROM](https://github.com/guarienteherbert-ux/htg-dash-ota/releases/download/ota-2026.12.04-1945/rom-htgcom-s217852-4.zip) |
